@@ -1,76 +1,44 @@
+<!--/*
+  File:        login.html
+  Module:      Admin login (S3)
+  Purpose:     Admin sign-in form with a link to password recovery.
+  Responsible: Felix Joshua H. Abing
+*/-->
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Login | Pa-Ayo</title>
-  <link rel="stylesheet" href="../../static/css/style.css" th:href="@{/css/style.css}">
-</head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="../index.html" th:href="@{/}" class="brand-link">
-        <img src="../../static/images/logo.png" th:src="@{/images/logo.png}" alt="Pa-Ayo Logo" class="brand-logo">
-        <div>
-          <p class="brand-title">Pa-Ayo Admin</p>
-          <p class="brand-tagline">Barangay &amp; LGU Issue Control</p>
+<head th:replace="~{fragments :: head('Admin Sign In')}"></head>
+<body class="admin-page">
+  <a th:replace="~{fragments :: back}"></a>
+  <main class="centered">
+    <form class="panel panel-small" method="post" th:action="@{/admin/login}">
+      <svg class="panel-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="9.5" r="3.5"/><path d="M4 19c2-2.5 4.5-3.5 8-3.5s6 1 8 3.5"/></svg>
+      <h1>ADMIN SIGN IN</h1>
+      <p class="subtitle muted">Authorized barangay officials and maintainers only</p>
+      <p class="banner banner-ok" role="status" th:if="${message}" th:text="${message}"></p>
+      <p class="banner banner-error" role="alert" th:if="${error}" th:text="${error}"></p>
+
+      <div class="field">
+        <label for="username">Username</label>
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1z"/></svg></span>
+          <input type="text" id="username" name="username" required autocomplete="username" autocapitalize="none"
+                 placeholder="Enter your username">
         </div>
-      </a>
-
-      <nav class="header-actions" aria-label="Admin Navigation">
-        <a href="../index.html" th:href="@{/}" class="btn btn-link">&larr; View Public Site</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="centered-page auth-narrow">
-    <section class="form-card" aria-labelledby="login-heading">
-      <h1 id="login-heading">Administrator Sign In</h1>
-      <p class="form-subtitle">Authorized barangay and municipal personnel only.</p>
-
-      <div th:if="${param.error != null}" class="alert alert-error" role="alert">
-        Invalid username or password. Please try again.
-      </div>
-      <div th:if="${param.logout != null}" class="alert alert-info" role="status">
-        You have been signed out successfully.
-      </div>
-      <div th:if="${resetSuccess != null}" class="alert alert-success" role="status" th:text="${resetSuccess}">
-        Your password has been updated. Please sign in with your new password.
       </div>
 
-      <form method="post" th:action="@{/admin/login}">
-        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-
-        <div class="form-group">
-          <label for="username">Username</label>
-          <input type="text"
-                 id="username"
-                 name="username"
-                 class="form-control"
-                 autocomplete="username"
-                 required
-                 placeholder="Enter admin username">
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span>
+          <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter your password">
+          <button type="button" class="reveal" aria-label="Show password" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
-
-        <div class="form-group">
-          <label for="password">Password</label>
-          <input type="password"
-                 id="password"
-                 name="password"
-                 class="form-control"
-                 autocomplete="current-password"
-                 required
-                 placeholder="Enter password">
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
-      </form>
-
-      <div class="auth-footer-links">
-        <a href="forgot-password.html" th:href="@{/admin/forgot-password}">Forgot Password?</a>
-        <a href="../index.html" th:href="@{/}">Back to Public Dashboard</a>
+        <a class="forgot-link" th:href="@{/admin/forgot-password}">Forgot Password?</a>
       </div>
-    </section>
+
+      <button type="submit" class="button button-wide">SIGN IN</button>
+    </form>
   </main>
+  <script th:src="@{/js/password-toggle.js}" defer></script>
 </body>
 </html>
